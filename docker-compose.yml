@@ -1,0 +1,25 @@
+name: port1337
+
+services:
+  lab:
+    build: .
+    container_name: port1337
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${BIND:-0.0.0.0}:1337:1337"
+    volumes:
+      - progress:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  progress:
